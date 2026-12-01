@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xxx.loan.mapper.FormsMapper">
+    <update id="schoolaudit">
+        update forms set tschoolopinion = #{topinion},tschoolcharge = #{name},tschooldate = #{date} where tid = #{tid}
+    </update>
+    <update id="bankaudit">
+        update forms set
+        <if test="topinion == 1">
+            tbankopinion = #{topinion},tbankcharge = #{name},tbankdate = #{date}
+        </if>
+        <if test="topinion == 2">
+            tschoolopinion = 0,tbankopinion = #{topinion},tbankcharge = #{name},tbankdate = #{date}
+        </if>
+         where tid = #{tid}
+    </update>
+</mapper>
